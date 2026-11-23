@@ -16,7 +16,7 @@ def webhook_setup(ctx: Ctx) -> None:
     endpoint = WebhookEndpoint.objects.create(
         organisation=ctx.team.org,
         url="https://hooks.example.test/x",
-        secret="whsec_test",
+        secret="whsec_test",  # pragma: allowlist secret
         events=["job.published"],
     )
     ctx.objects["webhook"] = endpoint

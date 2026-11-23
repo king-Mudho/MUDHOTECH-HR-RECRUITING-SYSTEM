@@ -128,7 +128,7 @@ def create_endpoint(
             details={"events": [f"Supported: {', '.join(EVENTS)}"]},
         )
     _public_host(url)
-    secret = "whsec_" + secrets.token_urlsafe(32)
+    secret = "whsec_" + secrets.token_urlsafe(32)  # pragma: allowlist secret
     with transaction.atomic():
         endpoint = WebhookEndpoint.objects.create(
             organisation_id=membership.organisation_id,
@@ -150,7 +150,7 @@ def create_endpoint(
 
 def rotate_secret(membership: Any, endpoint_id: Any) -> tuple[WebhookEndpoint, str]:
     endpoint = _endpoint(membership, endpoint_id)
-    secret = "whsec_" + secrets.token_urlsafe(32)
+    secret = "whsec_" + secrets.token_urlsafe(32)  # pragma: allowlist secret
     endpoint.secret = secret
     endpoint.save(update_fields=["secret", "updated_at"])
     audit.record(

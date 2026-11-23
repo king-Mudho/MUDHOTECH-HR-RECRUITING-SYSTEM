@@ -142,7 +142,7 @@ describe("allauth client", () => {
     const body = {
       status: 404,
       meta: {
-        secret: "JBSWY3DPEHPK3PXP",
+        secret: "JBSWY3DPEHPK3PXP", // pragma: allowlist secret
         totp_url: "otpauth://totp/MHRS:a%40b.test?secret=JBSWY3DPEHPK3PXP",
       },
     };

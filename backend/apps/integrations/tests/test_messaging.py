@@ -22,14 +22,16 @@ from apps.notifications.models import Notification
 from apps.organisations.tests.factories import make_org_with_team
 
 pytestmark = pytest.mark.django_db
+FAKE_TOKEN = "EAAG_test_token"  # pragma: allowlist secret
+FAKE_SMS_SECRET = "s3cret"  # pragma: allowlist secret
 
 
 @pytest.fixture
 def world() -> dict[str, Any]:
     team = make_org_with_team()
     for provider, creds, config in (
-        ("sms", {"api_key": "sk_test_12345678"}, {"sender_id": "ACME"}),
-        ("whatsapp", {"access_token": "EAAG_test_token"}, {"phone_number_id": "1234567890"}),
+        ("sms", {"api_key": "sk_test_12345678"}, {"sender_id": "ACME"}),  # pragma: allowlist secret
+        ("whatsapp", {"access_token": FAKE_TOKEN}, {"phone_number_id": "1234567890"}),
     ):
         IntegrationConnection.objects.create(
             organisation=team.org,
@@ -98,14 +100,14 @@ def test_opt_in_send_receipt_and_metering(world: dict[str, Any]) -> None:
 
 
 def test_stop_opts_out_and_consent_is_rechecked(world: dict[str, Any], settings: Any) -> None:
-    settings.SMS_WEBHOOK_SECRET = "s3cret"
+    settings.SMS_WEBHOOK_SECRET = FAKE_SMS_SECRET
     messaging.set_preferences(world["user"], sms=True, whatsapp=True)
     invite(world)
     stop = APIClient().post(
         "/api/v1/integrations/sms/inbound/",
         {"from": "0771234567", "text": " stop "},
         format="json",
-        HTTP_X_MHRS_WEBHOOK_SECRET="s3cret",
+        HTTP_X_MHRS_WEBHOOK_SECRET=FAKE_SMS_SECRET,
     )
     assert stop.status_code == 200
     assert messaging.has_consent(world["user"], "sms") is False
@@ -116,7 +118,7 @@ def test_stop_opts_out_and_consent_is_rechecked(world: dict[str, Any], settings:
     )
     assert forged.status_code == 403
     # WhatsApp STOP through Meta's signed webhook
-    settings.WHATSAPP_APP_SECRET = "app-secret"
+    settings.WHATSAPP_APP_SECRET = "app-secret"  # pragma: allowlist secret
     body = json.dumps(
         {
             "entry": [

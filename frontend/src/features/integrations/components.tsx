@@ -67,7 +67,7 @@ function ConnectForm({ provider, sandbox }: { provider: Provider; sandbox: boole
       }}
     >
       {fields.map((f) => (
-        <div key={f} className="flex flex-col gap-1">
+        <div key={f} className="flex w-full min-w-0 flex-col gap-1 sm:w-56">
           <Label htmlFor={`${prefix}-${f}`}>{t.has(`fields.${f}`) ? t(`fields.${f}`) : f}</Label>
           <Input
             id={`${prefix}-${f}`}
@@ -373,7 +373,8 @@ function ApiKeysSection() {
           create.mutate();
         }}
       >
-        <div className="flex flex-col gap-1">
+        {/* full row on phones so the input cannot overlap the scopes and the button (D-032) */}
+        <div className="flex w-full min-w-0 flex-col gap-1 sm:w-64">
           <Label htmlFor={nameId}>{t("name")}</Label>
           <Input
             id={nameId}

@@ -18,6 +18,9 @@ from apps.organisations.tests.factories import make_org_with_team
 pytestmark = pytest.mark.django_db
 
 
+FAKE_KEY = "sk_live_12345678"  # pragma: allowlist secret
+
+
 def staff(user: Any, org: Any) -> APIClient:
     c = APIClient()
     c.force_login(user)
@@ -43,7 +46,7 @@ def test_personal_calendar_and_admin_only_org_providers() -> None:
     hr = staff(team.hr_manager, team.org)
     sms = hr.post(
         "/api/v1/hr/integrations/",
-        {"provider": "sms", "credentials": {"api_key": "sk_live_12345678"}},
+        {"provider": "sms", "credentials": {"api_key": FAKE_KEY}},
         format="json",
     )
     assert sms.status_code == 403
@@ -52,7 +55,7 @@ def test_personal_calendar_and_admin_only_org_providers() -> None:
         "/api/v1/hr/integrations/",
         {
             "provider": "sms",
-            "credentials": {"api_key": "sk_live_12345678"},
+            "credentials": {"api_key": FAKE_KEY},
             "config": {"sender_id": "ACME"},
         },
         format="json",

@@ -142,9 +142,10 @@ if [[ ! -f "$BACKEND/.env" ]]; then
     FERNET_KEY="$("$PYTHON" -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())')"
     S3_ACCESS_KEY="mhrs$(openssl rand -hex 8)"
     S3_SECRET_KEY="$(openssl rand -hex 24)"
+    DATABASE_URL="postgres://${DB_USER}:${DB_PASSWORD}@127.0.0.1:5432/${DB_NAME}"  # pragma: allowlist secret
     sed -e "s|__SITE_DOMAIN__|$SITE_DOMAIN|g" \
         -e "s|__SECRET_KEY__|$SECRET_KEY|" -e "s|__FERNET_KEY__|$FERNET_KEY|" \
-        -e "s|__DB_USER__|$DB_USER|; s|__DB_PASSWORD__|$DB_PASSWORD|; s|__DB_NAME__|$DB_NAME|" \
+        -e "s|__DATABASE_URL__|$DATABASE_URL|" \
         -e "s|__REDIS_QUEUE_DB__|$REDIS_QUEUE_DB|g; s|__REDIS_CACHE_DB__|$REDIS_CACHE_DB|g" \
         -e "s|__S3_PORT__|$S3_PORT|; s|__S3_ACCESS_KEY__|$S3_ACCESS_KEY|; s|__S3_SECRET_KEY__|$S3_SECRET_KEY|" \
         -e "s|__CLAMD_PORT__|$CLAMD_PORT|; s|__EMBEDDING_MODEL__|$EMBEDDING_MODEL|; s|__HF_HOME__|$HF_HOME_DIR|" \
