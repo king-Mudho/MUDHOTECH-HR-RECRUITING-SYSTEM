@@ -4,7 +4,7 @@
 # Bases are pinned to exact versions (bump deliberately; Dependabot proposes updates).
 ARG PYTHON_IMAGE=python:3.12.16-slim-trixie
 
-FROM ghcr.io/astral-sh/uv:0.13.9 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 
 FROM ${PYTHON_IMAGE} AS builder
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
