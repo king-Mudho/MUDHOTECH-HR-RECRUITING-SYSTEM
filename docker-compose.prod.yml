@@ -194,7 +194,7 @@ services:
     # end-to-end suite can read verification links; reached at /mailpit/ through nginx with basic auth.
     # Production sends through SES and never runs this profile.
     <<: *hardened
-    image: axllent/mailpit:v1.34.0
+    image: axllent/mailpit:v1.35.1
     profiles: [staging]
     environment:
       MP_WEBROOT: /mailpit/
