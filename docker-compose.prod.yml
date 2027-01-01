@@ -40,7 +40,7 @@ x-worker: &worker
 
 services:
   nginx:
-    image: nginx:1.30.7-alpine3.24
+    image: nginx:1.30.9-alpine3.24
     ports: ["80:80", "443:443"]
     environment:
       # rendered into /etc/nginx/conf.d/mhrs.conf at start (infrastructure/nginx/templates)
