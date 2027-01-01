@@ -90,7 +90,7 @@ services:
         limits: { cpus: "0.50", memory: 512M }
 
   clamav:
-    image: clamav/clamav:1.5.4
+    image: clamav/clamav:1.5.5
     volumes: [clamav-data:/var/lib/clamav]
     restart: unless-stopped
     logging: *logging
